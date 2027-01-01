@@ -119,6 +119,11 @@ function clean_(d) {
     wa: t(d.wa, 20), mail: t(d.mail, 80), li: u(d.li),
     photo: /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d.photo || '') && d.photo.length < 40000 ? d.photo : ''
   };
+  if (d.en && typeof d.en === 'object') {
+    const e = { name: t(d.en.name, 40), title: t(d.en.title, 60), bio: t(d.en.bio, 500), exp: t(d.en.exp, 1500) };
+    Object.keys(e).forEach(function (k) { if (!e[k]) delete e[k]; });
+    if (Object.keys(e).length) s.en = e;
+  }
   if (!s.name || !s.title || !s.fields.length) throw new Error('MISSING');
   return s;
 }
