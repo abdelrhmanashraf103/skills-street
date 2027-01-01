@@ -1,8 +1,9 @@
 /** @OnlyCurrentDoc */
 // شارع المهارات: السكريبت ده بيحفظ المحلات في الشيت وبيبعتها للصفحة.
-// لإخفاء محل: احذف صفه من شيت "المحلات". لو حد نسي كود التعديل هتلاقيه في عمود "كود التعديل".
+// لإخفاء محل: احذف صفه من شيت "المحلات". لو حد ضاع منه لينكه الخاص، ابعتهوله من عمود "لينك التعديل الخاص".
 const SHEET = 'المحلات';
-const HEAD = ['id', 'التاريخ', 'كود التعديل', 'الاسم', 'الشغلانة', 'المجالات والمهارات', 'البيانات', 'رقم المحاولة'];
+const HEAD = ['id', 'التاريخ', 'كود التعديل', 'الاسم', 'الشغلانة', 'المجالات والمهارات', 'البيانات', 'رقم المحاولة', 'لينك التعديل الخاص'];
+const SITE = 'https://skills-street-beta.vercel.app/';
 // كود الجروب في شيت "الإعدادات" خانة B1. غيّره من هناك في أي وقت. لو الخانة فاضية، أي حد يقدر يضيف محل.
 const SETTINGS = 'الإعدادات';
 
@@ -34,10 +35,16 @@ function sheet_() {
     sh.appendRow(HEAD);
     sh.setFrozenRows(1);
     if (FIRST) add_(sh, clean_(FIRST), ''); // أول محل في الشارع
-  } else if (!sh.getRange(1, 8).getValue()) {
-    sh.getRange(1, 8).setValue(HEAD[7]);
+  } else if (!sh.getRange(1, 9).getValue()) {
+    // شيت قديم: كمّل العناوين ولينكات المحلات الموجودة
+    sh.getRange(1, 8, 1, 2).setValues([[HEAD[7], HEAD[8]]]);
+    sh.getDataRange().getValues().forEach(function (r, n) { if (n > 0 && r[0]) sh.getRange(n + 1, 9).setValue(link_(r[0], r[2])); });
   }
   return sh;
+}
+
+function link_(id, key) {
+  return SITE + '#me-' + id + '-' + key;
 }
 
 function group_() {
@@ -146,7 +153,7 @@ function add_(sh, s, req) {
   const id = 's' + Utilities.getUuid().replace(/-/g, '').slice(0, 14);
   // الحرف K في الأول عشان الشيت مايحوّلش الكود لرقم
   const key = 'K' + Utilities.getUuid().replace(/-/g, '').slice(0, 7).toUpperCase();
-  sh.appendRow([id, new Date(), key].concat(cells_(s), [req]));
+  sh.appendRow([id, new Date(), key].concat(cells_(s), [req, link_(id, key)]));
   return JSON.stringify({ id: id, key: key, at: s.at });
 }
 
