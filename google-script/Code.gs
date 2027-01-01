@@ -11,6 +11,7 @@ function doGet() {
 function doPost(e) {
   return reply_(function () {
     const d = JSON.parse(e.postData.contents);
+    if (d.op) return own_(d.op, d.id, d.key);
     return JSON.parse(saveShop(JSON.stringify(d.shop), d.id || '', d.key || ''));
   });
 }
@@ -47,6 +48,26 @@ function listShops() {
   return JSON.stringify(out);
 }
 
+// صاحب المحل بس: لازم كود التعديل يكون مطابق
+function find_(sh, id, key) {
+  const rows = sh.getDataRange().getValues();
+  const i = rows.findIndex(function (r, n) { return n > 0 && String(r[0]) === String(id); });
+  if (i < 0 || !key || String(rows[i][2]) !== String(key).trim().toUpperCase()) throw new Error('KEY');
+  return { line: i + 1, row: rows[i] };
+}
+
+function own_(op, id, key) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = sheet_(), mine = find_(sh, id, key);
+    if (op === 'delete') sh.deleteRow(mine.line);
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function saveShop(json, id, key) {
   const s = clean_(JSON.parse(json));
   const lock = LockService.getScriptLock();
@@ -54,12 +75,10 @@ function saveShop(json, id, key) {
   try {
     const sh = sheet_();
     if (id) {
-      const rows = sh.getDataRange().getValues();
-      const i = rows.findIndex(function (r, n) { return n > 0 && String(r[0]) === String(id); });
-      if (i < 0 || String(rows[i][2]) !== String(key).trim().toUpperCase()) throw new Error('KEY');
-      s.at = JSON.parse(rows[i][6]).at;
-      sh.getRange(i + 1, 4, 1, 4).setValues([cells_(s)]);
-      return JSON.stringify({ id: String(id), key: String(rows[i][2]), at: s.at });
+      const mine = find_(sh, id, key);
+      s.at = JSON.parse(mine.row[6]).at;
+      sh.getRange(mine.line, 4, 1, 4).setValues([cells_(s)]);
+      return JSON.stringify({ id: String(id), key: String(mine.row[2]), at: s.at });
     }
     if (sh.getLastRow() > 500) throw new Error('FULL');
     return add_(sh, s);

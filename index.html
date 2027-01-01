@@ -8,8 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="شارع المهارات">
 <meta property="og:description" content="كل واحد فينا له محل: مهاراته وخبراته وشغله. افتح محلك، واعرف مين أنسب لأي شغلانة.">
-<meta property="og:url" content="https://abdelrhmanashraf103.github.io/skills-street/">
-<meta property="og:image" content="https://abdelrhmanashraf103.github.io/skills-street/og.png">
+<meta property="og:url" content="https://skills-street.vercel.app/">
+<meta property="og:image" content="https://skills-street.vercel.app/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -117,7 +117,7 @@ input,select,textarea{width:100%;min-height:46px;border:2px solid #8ea3ac;border
 </style>
 <main class="in">
   <div class="tools">
-    <div class="row"><h2 id="count">المحلات</h2><button class="job" style="background:var(--sun);color:var(--ink)">رشّح لي حد لشغلانة</button><button class="add">افتح محلك</button></div>
+    <div class="row"><h2 id="count">المحلات</h2><button id="my" class="quiet" hidden>محلي</button><button class="job" style="background:var(--sun);color:var(--ink)">رشّح لي حد لشغلانة</button><button class="add">افتح محلك</button></div>
     <div class="row">
       <input id="q" type="search" placeholder="محتاج إيه؟ مثلًا: مونتاج، Excel، ترجمة" aria-label="ابحث عن مهارة أو اسم">
       <select id="fm" aria-label="طريقة الشغل"><option value="">فردي أو فريق</option><option value="solo">يشتغل فردي</option><option value="team">يشتغل ضمن فريق</option></select>
@@ -232,7 +232,7 @@ input[dir=ltr]{text-align:left}
     <ol id="rank" aria-live="polite"></ol>
   </div>
 </dialog>
-<dialog id="dk" aria-labelledby="dkt"><div class="bar"><h2 id="dkt">محلك اتفتح</h2><button class="quiet" data-x type="button">إغلاق</button></div><div class="det"><p>احتفظ بكود التعديل ده. هتحتاجه لو حبيت تعدّل محلك من موبايل أو جهاز تاني.</p><b id="key" dir="ltr" style="font-size:34px;text-align:center"></b><button id="cpk">انسخ الكود</button></div></dialog>
+<dialog id="dk" aria-labelledby="dkt"><div class="bar"><h2 id="dkt">محلك اتفتح</h2><button class="quiet" data-x type="button">إغلاق</button></div><div class="det"><p>المحل ده بتاعك إنت بس. من الجهاز ده عدّله في أي وقت من زرار "محلي".</p><p>ومن أي جهاز تاني افتح لينكك الخاص. ابعته لنفسك، وماتبعتوش للجروب، لأن أي حد معاه يقدر يعدّل محلك.</p><button id="cpl">انسخ لينكي الخاص</button><p>أو اكتب كود التعديل ده في محلك:</p><b id="key" dir="ltr" style="font-size:34px;text-align:center"></b><button id="cpk" class="quiet">انسخ الكود</button></div></dialog>
 
 <script src="config.js"></script>
 <script>
@@ -266,6 +266,7 @@ function draw(){
   const got=src.filter(s=>{const h=norm([s.name,s.title,s.bio,s.exp,...fields(s).map(f=>f.n),...list(s)].join(' '));
     return q.every(w=>h.includes(w))&&(!area||fields(s).some(f=>f.n===area))&&(!m||s.mode===m||s.mode==='both')&&(!o||(s.open|0)===+o)});
   $('street').innerHTML=got.map(s=>shop(s)).join('')+VAC;
+  $('my').hidden=!all.some(s=>mine[s.id]);
   $('count').textContent=all.length?`${all.length===1?'محل واحد':all.length===2?'محلين':all.length<11?all.length+' محلات':all.length+' محل'} في الشارع`:'المحلات';
   const used=[...new Set(src.flatMap(s=>fields(s).map(f=>f.n)))];
   $('areas').innerHTML=['',...used].map(i=>`<button aria-pressed="${i===area}" data-a="${esc(i)}">${esc(i||'كل المجالات')}</button>`).join('');
@@ -276,6 +277,8 @@ async function copy(t,b){const was=b.dataset.t||(b.dataset.t=b.textContent);let 
   try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;(b.closest('dialog')||document.body).append(a);a.select();try{ok=document.execCommand('copy')}catch{ok=false}a.remove()}
   b.textContent=ok?'اتنسخ':'النسخ مش متاح هنا';setTimeout(()=>b.textContent=was,1800)}
 
+const enter=async(id,k)=>{await store.ask('check',id,k);mine[id]=k.toUpperCase();mem.set(mine);draw()};
+function keys(id,t){$('dkt').textContent=t;$('key').textContent=mine[id];$('cpl').onclick=e=>copy(location.href.split('#')[0]+'#me-'+id+'-'+mine[id],e.currentTarget);$('dk').showModal()}
 function show(s){
   const L=(s.links||[]).filter(l=>url(l.u)),w=tel(s.wa),li=url(s.li),m=/^[^\s@<>"]+@[^\s@<>"]+$/.test(s.mail||'')?s.mail:'';
   const exp=String(s.exp||'').split('\n').map(x=>x.trim()).filter(Boolean);
@@ -285,11 +288,19 @@ function show(s){
   ${exp.length?`<div><h3>الخبرات</h3><ul>${exp.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`:''}
   ${L.length?`<div><h3>البورتفوليو</h3><div class="work">${L.map(l=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url(l.u))}">${esc(l.t||'شوف الشغل')}<small>${esc(new URL(url(l.u)).hostname.replace(/^www\./,''))}</small></a>`).join('')}</div></div>`:''}
   ${w||m||li?`<div><h3>التواصل</h3><div class="row">${w?`<a class="btn" style="background:#0b7a4b" target="_blank" rel="noopener noreferrer" href="https://wa.me/${w}">كلّمه على واتساب</a>`:''}${li?`<a class="btn quiet" target="_blank" rel="noopener noreferrer" href="${esc(li)}">LinkedIn</a>`:''}${m?`<a class="btn quiet" dir="ltr" href="mailto:${esc(m)}">${esc(m)}</a>`:''}</div></div>`:''}
-  ${s.demo?'<p>ده محل مثال.</p>':`<div class="row"><button id="rec">انسخ ترشيح</button><button class="quiet" id="ed">تعديل المحل</button></div><div id="ek" hidden class="row"><input id="kc" dir="ltr" placeholder="كود التعديل" aria-label="كود التعديل" autocomplete="off" style="flex:1 1 180px"><button id="kg">افتح التعديل</button></div>`}`;
+  ${s.demo?'<p>ده محل مثال.</p>':`<div class="row"><button id="rec">انسخ ترشيح</button>${mine[s.id]?'<button class="quiet" id="ed">عدّل محلي</button><button class="quiet" id="lk">لينكي الخاص</button><button class="quiet" id="rm">امسح محلي</button>':'<button class="quiet" id="ed">ده محلي</button>'}</div><p id="de" role="alert" style="color:#a8101b;font-weight:700"></p><div id="ek" hidden class="row"><input id="kc" dir="ltr" placeholder="كود التعديل" aria-label="كود التعديل" autocomplete="off" style="flex:1 1 180px"><button id="kg">ادخل محلي</button></div>`}`;
   if(!s.demo){
     $('rec').onclick=e=>copy('أرشّح لكم:\n'+text(s),e.currentTarget);
-    $('ed').onclick=()=>{if(store?.free||mine[s.id]){$('dd').close();form(s)}else{$('ek').hidden=false;$('kc').focus()}};
-    $('kg').onclick=()=>{const k=$('kc').value.trim();if(k){mine[s.id]=k;$('dd').close();form(s)}};
+    if(mine[s.id]){
+      $('ed').onclick=()=>{$('dd').close();form(s)};
+      $('lk').onclick=()=>{$('dd').close();keys(s.id,'محلك الخاص')};
+      $('rm').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكد؟ دوس تاني والمحل هيتمسح نهائي';b.style.cssText='background:var(--red);color:#fff';return}
+        b.disabled=true;try{await store.ask('delete',s.id,mine[s.id]);delete mine[s.id];mem.set(mine);all=all.filter(x=>x.id!==s.id);$('dd').close();draw()}catch(x){b.disabled=false;$('de').textContent=/KEY/.test(x?.message)?'كود التعديل المحفوظ على الجهاز ده مش صح.':'المحل ماتمسحش. جرّب تاني.'}};
+    }else{
+      $('ed').onclick=()=>{$('ek').hidden=false;$('kc').focus()};
+      $('kg').onclick=async e=>{const k=$('kc').value.trim(),b=e.currentTarget;if(!k)return;b.disabled=true;$('de').textContent='';
+        try{await enter(s.id,k);$('dd').close();form(s)}catch(x){$('de').textContent=/KEY/.test(x?.message)?'الكود مش صح. لو نسيته كلّم مسؤول الجروب يجيبهولك.':'مقدرناش نتأكد من الكود. جرّب تاني.'}b.disabled=false};
+    }
   }
   $('dd').showModal();$('dd').scrollTop=0;
 }
@@ -339,10 +350,10 @@ $('f').onsubmit=async e=>{
     const isNew=!edit,r=await store.save(s,edit,mine[edit]);
     mine[r.id]=r.key||1;mem.set(mine);const n={...s,id:r.id,at:r.at||Date.now()};
     all=[n,...all.filter(x=>x.id!==r.id)];dirty=false;edit=null;$('dm').close();area='';$('q').value=$('fm').value=$('fo').value='';draw();
-    if(isNew&&r.key){$('key').textContent=r.key;$('dk').showModal()}
+    if(isNew&&r.key)keys(r.id,'محلك اتفتح')
     else document.querySelector(`[data-id="${CSS.escape(r.id)}"]`)?.scrollIntoView({block:'center'});
   }catch(x){
-    if(/KEY/.test(x?.message)){delete mine[edit];mem.set(mine);$('err').textContent='كود التعديل مش صح. اقفل وادخل على المحل تاني واكتب الكود من جديد.'}
+    if(/KEY/.test(x?.message)){delete mine[edit];mem.set(mine);$('err').textContent='كود التعديل مش صح. اقفل وادخل على محلك تاني واكتب الكود من جديد.'}
     else{$('err').textContent='المحل ماتحفظش. جرّب تاني، أو انسخ بياناتك وابعتها لمسؤول الجروب يضيفها.';$('cpf').hidden=false}
   }
   b.disabled=false;b.textContent=t;
@@ -350,6 +361,7 @@ $('f').onsubmit=async e=>{
 $('cpk').onclick=e=>copy($('key').textContent,e.currentTarget);
 document.addEventListener('click',e=>{
   if(e.target.closest('.add'))return form();
+  if(e.target.closest('#my')){const s=all.find(x=>mine[x.id]);if(s)show(s);return}
   if(e.target.closest('.job'))return openJob();
   if(e.target.closest('[data-x]'))return e.target.closest('dialog').close();
   const a=e.target.closest('[data-a]');if(a){area=a.dataset.a;return draw()}
@@ -426,10 +438,15 @@ const API=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(window
 async function api(body){const x=await fetch(API,body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}:{cache:'no-store'});const d=await x.json();if(d.error)throw Error(d.error);return d}
 async function connect(){
   if(!API){ready=true;draw();$('note').textContent='الشارع لسه بيتجهّز والحفظ مش شغال. المحلات اللي ظاهرة أمثلة.';return}
-  store={save:(s,id,k)=>api({shop:s,id:id||'',key:String(k||'')})};
+  store={ask:(op,id,key)=>api({op,id,key}),save:(s,id,k)=>api({shop:s,id:id||'',key:String(k||'')})};
   const fail=()=>{if(!ready)$('note').textContent='مقدرناش نجيب المحلات. اتأكد من النت وافتح الصفحة تاني.'},timer=setTimeout(fail,20000);
   try{const d=await api();ready=true;all=d.shops.sort((x,y)=>(y.at||0)-(x.at||0));draw()}catch{fail()}
   clearTimeout(timer);
+  // اللينك الخاص: بيسجّل الكود على الجهاز ويفتح المحل، وبعدين يشيل الكود من العنوان
+  const h=/^#me-(s\w+)-(K\w+)$/.exec(location.hash);if(!h||!ready)return;
+  history.replaceState(null,'',location.pathname);
+  const s=all.find(x=>x.id===h[1]);if(!s){$('note').textContent='المحل ده مش موجود في الشارع.';return}
+  try{await enter(h[1],h[2]);show(s)}catch{$('note').textContent='اللينك الخاص ده مش صح أو اتغيّر.'}
 }
 const start=d=>{draw();if(d?.s){edit=d.edit;fill(d.s);dirty=true;if(d.open)form0()}if(d?.job){$('job').value=d.job;if(d.jopen)openJob()}connect()};
 const form0=()=>{$('dmt').textContent=edit?'تعديل المحل':'افتح محلك';$('dm').showModal()};
