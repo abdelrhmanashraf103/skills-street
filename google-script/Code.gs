@@ -2,7 +2,9 @@
 // شارع المهارات: السكريبت ده بيحفظ المحلات في الشيت وبيبعتها للصفحة.
 // لإخفاء محل: احذف صفه من شيت "المحلات". لو حد ضاع منه لينكه الخاص، ابعتهوله من عمود "لينك التعديل الخاص".
 const SHEET = 'المحلات';
-const HEAD = ['id', 'التاريخ', 'كود التعديل', 'الاسم', 'الشغلانة', 'المجالات والمهارات', 'البيانات', 'رقم المحاولة', 'لينك التعديل الخاص'];
+const HEAD = ['id', 'التاريخ', 'كود التعديل', 'الاسم', 'الشغلانة', 'المجالات والمهارات', 'البيانات', 'رقم المحاولة', 'لينك التعديل الخاص', 'حساب جوجل'];
+// رقم تطبيق الدخول بجوجل. مش سر، وهو نفسه الموجود في config.js
+const GOOGLE_ID = '';
 const SITE = 'https://skills-street-beta.vercel.app/';
 // كود الجروب في شيت "الإعدادات" خانة B1. غيّره من هناك في أي وقت. لو الخانة فاضية، أي حد يقدر يضيف محل.
 const SETTINGS = 'الإعدادات';
@@ -15,6 +17,8 @@ function doPost(e) {
   return reply_(function () {
     const d = JSON.parse(e.postData.contents);
     limit_('dev:' + String(d.dev || 'none').slice(0, 40), 15, 60); // لكل جهاز: 15 طلب في الدقيقة
+    if (d.op === 'login') return login_(d.cred);
+    if (d.op === 'link') return linkGoogle_(d.id, d.key, d.cred);
     if (d.op) return own_(d.op, d.id, d.key);
     return JSON.parse(saveShop(JSON.stringify(d.shop), d.id || '', d.key || '', String(d.req || ''), d.code));
   });
@@ -35,9 +39,9 @@ function sheet_() {
     sh.appendRow(HEAD);
     sh.setFrozenRows(1);
     if (FIRST) add_(sh, clean_(FIRST), ''); // أول محل في الشارع
-  } else if (!sh.getRange(1, 9).getValue()) {
+  } else if (!sh.getRange(1, 10).getValue()) {
     // شيت قديم: كمّل العناوين ولينكات المحلات الموجودة
-    sh.getRange(1, 8, 1, 2).setValues([[HEAD[7], HEAD[8]]]);
+    sh.getRange(1, 8, 1, 3).setValues([[HEAD[7], HEAD[8], HEAD[9]]]);
     sh.getDataRange().getValues().forEach(function (r, n) { if (n > 0 && r[0]) sh.getRange(n + 1, 9).setValue(link_(r[0], r[2])); });
   }
   return sh;
@@ -102,6 +106,51 @@ function find_(sh, id, key) {
   return { line: i + 1, row: rows[i] };
 }
 
+// بيتأكد من جوجل نفسها إن الدخول حقيقي ومعمول للموقع ده
+function google_(cred) {
+  if (!GOOGLE_ID || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(String(cred || '')) || cred.length > 4000) throw new Error('GOOGLE');
+  const x = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + cred, { muteHttpExceptions: true });
+  if (x.getResponseCode() !== 200) throw new Error('GOOGLE');
+  const g = JSON.parse(x.getContentText());
+  if (g.aud !== GOOGLE_ID || !/^(https:\/\/)?accounts\.google\.com$/.test(g.iss) || Number(g.exp) * 1000 < Date.now() || !g.sub) throw new Error('GOOGLE');
+  return { sub: 'g' + g.sub, email: String(g.email_verified) === 'true' ? String(g.email || '').toLowerCase() : '' };
+}
+
+// محلات صاحب الحساب. أول مرة: المحل اللي إيميله المكتوب هو نفس إيميل جوجل بيتربط لوحده
+function login_(cred) {
+  const g = google_(cred);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = sheet_(), out = [];
+    sh.getDataRange().getValues().forEach(function (r, n) {
+      if (!n || !r[0]) return;
+      let mine = String(r[9] || '') === g.sub;
+      if (!mine && !r[9] && g.email) {
+        try { mine = String(JSON.parse(r[6]).mail || '').trim().toLowerCase() === g.email; } catch (e) {}
+        if (mine) sh.getRange(n + 1, 10).setValue(g.sub);
+      }
+      if (mine) out.push({ id: String(r[0]), key: String(r[2]) });
+    });
+    return { mine: out };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function linkGoogle_(id, key, cred) {
+  const g = google_(cred);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = sheet_(), mine = find_(sh, id, key);
+    sh.getRange(mine.line, 10).setValue(g.sub);
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function own_(op, id, key) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -153,7 +202,7 @@ function add_(sh, s, req) {
   const id = 's' + Utilities.getUuid().replace(/-/g, '').slice(0, 14);
   // الحرف K في الأول عشان الشيت مايحوّلش الكود لرقم
   const key = 'K' + Utilities.getUuid().replace(/-/g, '').slice(0, 7).toUpperCase();
-  sh.appendRow([id, new Date(), key].concat(cells_(s), [req, link_(id, key)]));
+  sh.appendRow([id, new Date(), key].concat(cells_(s), [req, link_(id, key), '']));
   return JSON.stringify({ id: id, key: key, at: s.at });
 }
 
