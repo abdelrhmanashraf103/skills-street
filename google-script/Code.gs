@@ -4,7 +4,7 @@
 const SHEET = 'المحلات';
 const HEAD = ['id', 'التاريخ', 'كود التعديل', 'الاسم', 'الشغلانة', 'المجالات والمهارات', 'البيانات', 'رقم المحاولة', 'لينك التعديل الخاص', 'حساب جوجل'];
 // رقم تطبيق الدخول بجوجل. مش سر، وهو نفسه الموجود في config.js
-const GOOGLE_ID = '';
+const GOOGLE_ID = '352174919714-tob467j9i73qavsrfu528l3eqv0pji0b.apps.googleusercontent.com';
 const SITE = 'https://skills-street-beta.vercel.app/';
 // كود الجروب في شيت "الإعدادات" خانة B1. غيّره من هناك في أي وقت. لو الخانة فاضية، أي حد يقدر يضيف محل.
 const SETTINGS = 'الإعدادات';
