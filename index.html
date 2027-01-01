@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شارع المهارات</title>
+<meta name="description" content="كل واحد فينا له محل: مهاراته وخبراته وشغله. افتح محلك، واعرف مين أنسب لأي شغلانة.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="شارع المهارات">
+<meta property="og:description" content="كل واحد فينا له محل: مهاراته وخبراته وشغله. افتح محلك، واعرف مين أنسب لأي شغلانة.">
+<meta property="og:url" content="https://abdelrhmanashraf103.github.io/skills-street/">
+<meta property="og:image" content="https://abdelrhmanashraf103.github.io/skills-street/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Rakkas&display=swap">
+<style>
+:root{--sun:#ffc629;--wall:#0d4a63;--deep:#08344a;--red:#cf1f2b;--ink:#10222b;--paper:#fff;--pave:#c9d3d6;--sign:Rakkas,"Aref Ruqaa",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--wall);color:var(--ink);font:16px/1.7 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--sign);font-weight:400;line-height:1.15;margin:0}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:46px;border:0;border-radius:6px;padding:8px 20px;font-weight:700;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.quiet{background:#e3eaed;color:var(--ink)}
+:focus-visible{outline:3px solid #1b7fd1;outline-offset:3px}
+.in{width:min(1240px,100% - 32px);margin-inline:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--sun);overflow:hidden}
+.hero .in{padding-top:clamp(28px,5vw,60px);display:grid;gap:16px;justify-items:start}
+.hero h1{font-size:clamp(66px,12vw,132px);line-height:1}
+.hero p{max-width:34em;font-size:18px}
+.hero svg{display:block;width:100%;height:clamp(230px,34vw,430px);margin-top:14px}
+.hero text{font-family:var(--sign);fill:#fff;text-anchor:middle}
+</style>
+<header class="hero">
+  <div class="in">
+    <h1>شارع المهارات</h1>
+    <p>كل واحد فينا له محل في الشارع ده. علّق يافطتك، واعرض مهاراتك وشغلك، ولما تيجي فرصة نعرف نرشّح مين.</p>
+    <div class="row"><button id="open-hero" class="add">افتح محلك</button><button class="job" style="background:var(--ink)">عندك شغلانة؟ اعرف مين أنسب</button></div>
+  </div>
+  <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="شارع مصري فيه عمارات وزينة ويافط محلات">
+    <defs>
+      <g id="w"><rect width="34" height="54" rx="17" fill="#08344a"/><rect x="4" y="5" width="12" height="46" fill="#1d7c93"/><rect x="18" y="5" width="12" height="46" fill="#16677d"/><rect x="-5" y="53" width="44" height="6" fill="#e9b28a"/></g>
+      <g id="l"><rect width="34" height="54" rx="17" fill="#08344a"/><rect x="4" y="5" width="26" height="46" rx="12" fill="#ffe28a"/><rect x="-5" y="53" width="44" height="6" fill="#e9b28a"/></g>
+      <g id="b"><path d="M-14 30h72v30h-72z" fill="#08344a"/><path d="M-10 34v24M0 34v24M10 34v24M20 34v24M30 34v24M40 34v24M50 34v24" stroke="#ffc629" stroke-width="2.5"/><rect x="-18" y="58" width="80" height="7" fill="#e9b28a"/></g>
+    </defs>
+    <circle cx="845" cy="95" r="62" fill="#fff2b8"/>
+    <path d="M0 210h110v-50h90v30h70v-60h30v-34q18-34 36 0v34h30v80h130v-40h110v50h120v-70h100v40h150v-60h110v80h114v240H0z" fill="#f2a01c"/>
+    <!-- عمارات -->
+    <path d="M40 120h230v280H40z" fill="#d9704f"/><path d="M225 120h45v280h-45z" fill="#bd5a3d"/><path d="M30 110h250v14H30z" fill="#8f3f29"/>
+    <path d="M320 70h240v330H320z" fill="#177a8f"/><path d="M515 70h45v330h-45z" fill="#11647a"/><path d="M310 60h260v14H310z" fill="#0b4657"/>
+    <path d="M620 140h220v260H620z" fill="#d94a7a"/><path d="M795 140h45v260h-45z" fill="#b93562"/><path d="M610 130h240v14H610z" fill="#852043"/>
+    <path d="M900 85h250v315H900z" fill="#e8e2d0"/><path d="M1105 85h45v315h-45z" fill="#cbc2a8"/><path d="M890 75h270v14H890z" fill="#8d8469"/>
+    <!-- دش وخزان -->
+    <path d="M350 60v-22h46v22z" fill="#0b4657"/><path d="M480 58l10-20" stroke="#0b4657" stroke-width="5"/><path d="M468 18a26 26 0 0 0 40 32z" fill="#fff"/>
+    <path d="M950 75v-30h56v30z" fill="#cf1f2b"/><path d="M1060 75V30M1044 38h32M1048 50h24" stroke="#8d8469" stroke-width="4"/>
+    <use href="#w" x="75" y="150"/><use href="#l" x="140" y="150"/><use href="#w" x="75" y="235"/><use href="#w" x="140" y="235"/><use href="#b" x="133" y="235"/>
+    <use href="#l" x="350" y="100"/><use href="#w" x="420" y="100"/><use href="#b" x="413" y="100"/><use href="#w" x="350" y="200"/><use href="#l" x="420" y="200"/><use href="#b" x="343" y="200"/>
+    <use href="#w" x="655" y="170"/><use href="#l" x="730" y="170"/><use href="#b" x="723" y="170"/>
+    <use href="#w" x="935" y="115"/><use href="#w" x="1000" y="115"/><use href="#l" x="1060" y="115"/><use href="#b" x="928" y="115"/><use href="#l" x="935" y="210"/><use href="#w" x="1000" y="210"/><use href="#w" x="1060" y="210"/>
+    <!-- غسيل -->
+    <path d="M655 262q70 14 140 0" fill="none" stroke="#fff" stroke-width="2"/><path d="M668 265h24v26h-24zM700 268h18v32h-18z" fill="#fff"/><path d="M728 268h26v22h-26z" fill="#ffc629"/><path d="M762 266h18v28h-18z" fill="#177a8f"/>
+    <!-- يافط -->
+    <g stroke="#fff" stroke-width="4">
+      <rect x="50" y="318" width="210" height="62" fill="#0b7a4b"/><rect x="330" y="308" width="220" height="70" fill="#cf1f2b"/><rect x="626" y="318" width="208" height="62" fill="#0f5fa8"/><rect x="915" y="308" width="220" height="70" fill="#c04e00"/>
+    </g>
+    <g font-size="38"><text x="155" y="361">ترجمة وكتابة</text><text x="440" y="356" font-size="44">تصميم جرافيك</text><text x="730" y="361">برمجة مواقع</text><text x="1025" y="356" font-size="44">تحليل بيانات</text></g>
+    <!-- زينة -->
+    <g id="flags"></g>
+    <rect y="392" width="1200" height="8" fill="#0d4a63"/>
+  </svg>
+</header>
+
+<style>
+.tools{padding-block:26px 10px;display:grid;gap:12px;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools h2{font-size:44px;margin-inline-end:auto}
+input,select,textarea{width:100%;min-height:46px;border:2px solid #8ea3ac;border-radius:6px;background:#fff;color:var(--ink);padding:8px 12px;font-size:16px;font-weight:400}
+.tools input{flex:1 1 260px}.tools select{flex:0 1 210px}@media(max-width:600px){.tools select{flex:1 1 130px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+#areas{flex-wrap:nowrap;overflow-x:auto;padding:4px}#areas button{flex:none}
+.chips button{background:#1b6480;padding:6px 16px;min-height:44px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+#note{min-height:1.7em;color:#d6e8ef}
+.street{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:34px 22px;padding-block:14px 60px;overflow-x:clip}
+.shop{--c:var(--red);position:relative;display:flex;flex-direction:column;background:var(--deep);padding:0;border-radius:0;color:var(--ink);text-align:start;font-weight:400;width:100%;cursor:pointer;align-items:stretch;justify-content:flex-start}
+.shop::after{content:"";position:absolute;inset:100% -22px auto;height:12px;background:var(--pave);border-bottom:4px solid #8fa0a6}
+.board{background:var(--c);color:#fff;border:4px solid #fff;outline:4px solid var(--c);margin:4px;padding:14px 12px 10px;text-align:center;min-height:118px;display:grid;align-content:center}
+.board b{font:400 46px/1.15 var(--sign);overflow-wrap:anywhere;text-shadow:2px 3px 0 #0005}
+.board span{font-size:15px;font-weight:600;line-height:1.45}
+.awn{display:block;height:34px;margin-inline:-5px;position:relative;z-index:1;background:repeating-linear-gradient(90deg,var(--c) 0 24px,#fff 24px 48px);-webkit-mask:radial-gradient(circle at 12px 22px,#000 12px,#0000 12.5px) 0 0/24px 100% repeat-x,linear-gradient(#000 0 0) 0 0/100% 22px no-repeat;mask:radial-gradient(circle at 12px 22px,#000 12px,#0000 12.5px) 0 0/24px 100% repeat-x,linear-gradient(#000 0 0) 0 0/100% 22px no-repeat}
+.win{flex:1;background:#fff4cf;margin:-14px 10px 0;padding:28px 14px 16px;display:grid;gap:12px;align-content:start}
+.who{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.5}
+.face{flex:none;width:72px;height:72px;border:3px solid #fff;outline:2px solid var(--c);object-fit:cover;background:var(--c);color:#fff;display:grid;place-items:center;font:400 38px/1 var(--sign)}
+.state{display:inline-block;padding:1px 10px;font-weight:700;color:#fff;background:#0b7a4b;border-radius:3px}
+.state.s1{background:#8a5a00}.state.s2{background:#5b6a70}
+.goods{display:flex;flex-wrap:wrap;gap:6px}
+.goods i{font-style:normal;font-size:14px;font-weight:600;background:#fff;border:1.5px solid var(--c);padding:2px 10px;overflow-wrap:anywhere}
+.vac .board{background:#fff;color:var(--red);outline-color:#fff;border-color:var(--red)}.vac .board b{text-shadow:none}
+.vac .win{background:repeating-linear-gradient(#a9b7bc 0 10px,#8d9da3 10px 13px);margin-top:0;min-height:170px;place-content:center}
+.vac .win span{background:var(--red);color:#fff;padding:9px 22px;font-weight:700;border-radius:6px}
+.street{align-items:end}
+.floor{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--f);padding:9px 12px;min-height:62px;border-bottom:5px solid #0003;margin-inline:10px}
+.floor::before,.floor::after{content:"";flex:none;width:26px;height:38px;border-radius:13px 13px 0 0;border:3px solid var(--deep);background:#ffe28a}
+.floor:nth-child(even)::before,.floor:nth-child(3n)::after{background:#1d7c93}
+.floor em{flex:1;font-style:normal;font-weight:700;font-size:15px;line-height:1.35;text-align:center;background:#fff;color:var(--ink);padding:4px 8px;overflow-wrap:anywhere}
+.tower .board{position:relative;margin-bottom:0}
+.tower .awn{margin-top:0}
+.main{font-weight:700;font-size:16px}
+.shop:hover .board b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+</style>
+<main class="in">
+  <div class="tools">
+    <div class="row"><h2 id="count">المحلات</h2><button class="job" style="background:var(--sun);color:var(--ink)">رشّح لي حد لشغلانة</button><button class="add">افتح محلك</button></div>
+    <div class="row">
+      <input id="q" type="search" placeholder="محتاج إيه؟ مثلًا: مونتاج، Excel، ترجمة" aria-label="ابحث عن مهارة أو اسم">
+      <select id="fm" aria-label="طريقة الشغل"><option value="">فردي أو فريق</option><option value="solo">يشتغل فردي</option><option value="team">يشتغل ضمن فريق</option></select>
+      <select id="fo" aria-label="الإتاحة"><option value="">كل الحالات</option><option value="0">متاح دلوقتي</option></select>
+    </div>
+    <div class="chips" id="areas"></div>
+    <p id="note" role="status">بنفتح المحلات…</p>
+  </div>
+  <section class="street" id="street" aria-label="محلات الأعضاء"></section>
+</main>
+
+<style>
+dialog{border:0;padding:0;width:min(980px,100%);max-width:100%;max-height:100dvh;background:#fff;color:var(--ink);overflow:auto}
+dialog::backdrop{background:#062230d9}
+.bar{position:sticky;top:0;z-index:5;background:var(--sun);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 16px}
+.bar h2{font-size:34px}
+.make{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;padding:20px 16px 26px}
+#pv{position:sticky;top:80px;align-self:start}#pv .shop{cursor:default}#pv .shop::after{display:none}
+form{display:grid;gap:20px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+legend{font:400 34px/1.2 var(--sign);padding:0;margin-bottom:8px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+small{font-weight:400;font-size:14px;color:#4b5f68}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#pick button,.sug button{background:#e3eaed;color:var(--ink);font-size:14px;padding:4px 12px}#pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+#floors{display:grid;gap:14px}.fl{border:2px solid #8ea3ac;padding:12px;display:grid;gap:10px}.fl .row{justify-content:space-between;flex-wrap:nowrap}.fl .row b{font-size:17px}.fl .row button{min-height:44px;padding:4px 14px;font-size:14px}
+.dep{display:grid;gap:14px}.dep>div{border:3px solid var(--f);display:grid}.dep b{background:var(--f);color:#fff;padding:7px 14px;font-size:18px}.dep .goods{padding:12px}.dep .goods i{border-color:var(--f)}
+.cols{display:flex;flex-wrap:wrap;gap:10px}
+.cols label{position:relative;width:46px;height:46px}.cols input{position:absolute;inset:0;opacity:0;min-height:0;height:46px;cursor:pointer}
+.cols i{width:46px;height:46px;background:var(--c);border:4px solid #fff;outline:2px solid #b8c5ca}.cols :checked+i{outline:4px solid var(--ink)}.cols :focus-visible+i{outline:4px solid #1b7fd1}
+input[dir=ltr]{text-align:left}
+#err{color:#a8101b;font-weight:700}
+.det{padding:20px 16px 28px;display:grid;gap:20px}
+.det .board{margin:8px}.det .board b{font-size:clamp(50px,10vw,80px)}.det .board span{font-size:18px}
+.det h3{font-size:34px;margin-bottom:4px}.det p,.det li{white-space:pre-line;overflow-wrap:anywhere;max-width:66ch}
+.det ul{margin:0;padding-inline-start:20px}
+.det .face{width:104px;height:104px}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.work a{background:var(--c);color:#fff;padding:14px 16px;text-decoration:none;font-weight:700;display:grid;overflow-wrap:anywhere}
+.work a small{color:#fff;direction:ltr;text-align:right}
+@media(max-width:800px){.make{grid-template-columns:minmax(0,1fr)}#pv{order:-1;top:62px;z-index:4;background:#fff;padding-bottom:6px}#pv .win,#pv .floor{display:none}#pv .board{min-height:84px;padding:8px}#pv .board b{font-size:36px}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="dm" aria-labelledby="dmt">
+  <div class="bar"><h2 id="dmt">افتح محلك</h2><button class="quiet" data-x type="button">إغلاق</button></div>
+  <div class="make">
+    <form id="f" novalidate>
+      <fieldset><legend>اليافطة</legend>
+        <div class="two">
+          <label>الاسم<input id="f-name" maxlength="40" autocomplete="name"></label>
+          <label>بتشتغل إيه؟<input id="f-title" maxlength="60" placeholder="مثلًا: محلل بيانات"></label>
+        </div>
+        <div class="two">
+          <label>صورتك <small>اختياري</small><input id="f-photo" type="file" accept="image/*"></label>
+        </div>
+        <div class="cols" id="cols" role="radiogroup" aria-label="لون المحل"></div>
+      </fieldset>
+      <fieldset><legend>مجالاتك وخبراتك</legend>
+        <small>اختار كل مجالاتك. مجال واحد يبقى محل، وأكتر من مجال يبقى عمارة: كل مجال دور. أول مجال تختاره هو الرئيسي.</small>
+        <div class="chips" id="pick" role="group" aria-label="المجالات"></div>
+        <div class="row" style="flex-wrap:nowrap"><input id="f-new" maxlength="40" placeholder="مجال مش في القائمة" aria-label="مجال مش في القائمة"><button type="button" class="quiet" id="addf">ضيفه</button></div>
+        <div id="floors"></div>
+        <label>نبذة عنك<textarea id="f-bio" rows="3" maxlength="500" placeholder="بتعرف تعمل إيه، وبتحب تشتغل على إيه؟"></textarea></label>
+        <label>الخبرات <small>كل خبرة في سطر</small><textarea id="f-exp" rows="3" maxlength="1500"></textarea></label>
+        <div class="two">
+          <label>بتشتغل إزاي؟<select id="f-mode"><option value="both">فردي وضمن فريق</option><option value="solo">فردي</option><option value="team">ضمن فريق</option></select></label>
+          <label>متاح لشغل جديد؟<select id="f-open"><option value="0">متاح دلوقتي</option><option value="1">حسب المشروع</option><option value="2">مشغول حاليًا</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>البورتفوليو</legend>
+        <small>لينك موقعك أو Behance أو GitHub أو فولدر Google Drive، لحد 8 لينكات.</small>
+        <div id="links" style="display:grid;gap:12px"></div>
+      </fieldset>
+      <fieldset><legend>التواصل</legend>
+        <small>أي حد معاه لينك الصفحة هيشوف البيانات دي، فاكتب اللي يناسبك بس.</small>
+        <div class="two">
+          <label>واتساب<input id="f-wa" dir="ltr" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx"></label>
+          <label>الإيميل<input id="f-mail" dir="ltr" inputmode="email" maxlength="80"></label>
+        </div>
+        <label>LinkedIn<input id="f-li" dir="ltr" inputmode="url" maxlength="200"></label>
+      </fieldset>
+      <p id="err" role="alert"></p>
+      <div class="row"><button id="save">علّق اليافطة</button><button type="button" class="quiet" id="cpf" hidden>انسخ بياناتي</button></div>
+    </form>
+    <div id="pv" aria-hidden="true"></div>
+  </div>
+</dialog>
+<dialog id="dd" aria-label="تفاصيل المحل"><div class="bar"><h2>جوه المحل</h2><button class="quiet" data-x type="button">إغلاق</button></div><div class="det" id="det"></div></dialog>
+<style>
+.jb{padding:20px 16px 30px;display:grid;gap:18px}.jb h3{font-size:34px}
+#need button{background:#e3eaed;color:var(--ink);font-size:14px;padding:4px 14px}#need button[aria-pressed=true]{background:var(--ink);color:#fff}
+#need button[aria-pressed=false]{text-decoration:line-through}
+#rank{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#rank>li{border:4px solid var(--c);display:grid}
+.rh{background:var(--c);color:#fff;padding:10px 14px;display:flex;gap:14px;align-items:center}
+.rh .n{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:20px}
+.rh b{font:400 34px/1.15 var(--sign);display:block;overflow-wrap:anywhere}.rh span span{font-size:14px}
+.rb{padding:14px;display:grid;gap:12px}.meter{height:12px;background:#dfe6e9}.meter i{display:block;height:100%;background:var(--c)}
+.team{background:var(--sun);padding:16px;display:grid;gap:8px}.team ul{margin:0;padding-inline-start:20px}
+</style>
+<dialog id="dj" aria-labelledby="djt"><div class="bar"><h2 id="djt">مين أنسب للشغلانة؟</h2><button class="quiet" data-x type="button">إغلاق</button></div>
+  <div class="jb">
+    <label for="job">وصف الشغلانة<small>الزقه زي ما هو، عربي أو إنجليزي. الوصف بيفضل عندك ومش بيتحفظ في الصفحة.</small><textarea id="job" dir="auto" rows="6" maxlength="8000" placeholder="مثلًا: محتاجين حد يعمل داشبورد مبيعات على Power BI ويسحب البيانات من موقع بـ Python"></textarea></label>
+    <div class="row"><button id="go" type="button">رتّب الأنسب</button></div>
+    <div id="res" hidden>
+      <h3>المطلوب في الشغلانة</h3>
+      <p id="nt" style="margin-block:4px 10px"></p>
+      <div class="chips" id="need"></div>
+      <label style="margin-top:12px;max-width:340px">زوّد مجال أو مهارة<select id="plus"></select></label>
+    </div>
+    <div id="team"></div>
+    <ol id="rank" aria-live="polite"></ol>
+  </div>
+</dialog>
+<dialog id="dk" aria-labelledby="dkt"><div class="bar"><h2 id="dkt">محلك اتفتح</h2><button class="quiet" data-x type="button">إغلاق</button></div><div class="det"><p>احتفظ بكود التعديل ده. هتحتاجه لو حبيت تعدّل محلك من موبايل أو جهاز تاني.</p><b id="key" dir="ltr" style="font-size:34px;text-align:center"></b><button id="cpk">انسخ الكود</button></div></dialog>
+
+<script src="config.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL=['#cf1f2b','#0f5fa8','#0b7a4b','#c42a6e','#c04e00','#0e7490'];
+const SUG={'تحليل بيانات وBI':['Excel','SQL','Power BI','Tableau','Python'],'هندسة بيانات':['ETL','SQL Server','Spark','Airflow','Kafka'],'Python وMachine Learning':['Pandas','Scikit-learn','TensorFlow','Web scraping'],'تطوير ويب':['HTML','CSS','JavaScript','React','WordPress'],'تطوير موبايل':['Flutter','Android','iOS','React Native'],'هندسة شبكات':['CCNA','Routing','Switching','Firewall'],'AI Automation':['n8n','Make','Zapier','Chatbots'],'Video Generation':['Veo','Runway','Kling','ElevenLabs'],'تصميم جرافيك':['Photoshop','Illustrator','Canva','تصميم لوجو'],'مونتاج وصوت':['Premiere','CapCut','تعليق صوتي'],'تسويق':['إعلانات ممولة','SEO','إدارة صفحات'],'كتابة محتوى':['مقالات','سكريبتات','بوستات'],'ترجمة':['إنجليزي','ألماني','ترجمة طبية'],'تدريب وتعليم':['شرح أونلاين','إعداد مناهج'],'صحة وطب':['محتوى طبي','صيدلة','جودة'],'إدارة وأعمال':['إدارة مشاريع','PowerPoint','دراسة جدوى']};
+const AREA=Object.keys(SUG),FC=['#0f5fa8','#c42a6e','#0b7a4b','#c04e00','#0e7490','#7a4a12','#a3242e','#5a5f1d'];
+const MODE={both:'فردي وضمن فريق',solo:'بيشتغل فردي',team:'بيشتغل ضمن فريق'},OPEN=['متاح دلوقتي','حسب المشروع','مشغول حاليًا'];
+const DEMO=[
+ {id:'x1',demo:1,name:'محل التصميم',title:'هوية بصرية وسوشيال ميديا',color:0,fields:[{n:'تصميم جرافيك',k:['Photoshop','Illustrator','تصميم لوجو','Canva']}],bio:'مثال يوضح شكل المحل بعد ما تملا بياناتك.',exp:'',mode:'solo',open:0,links:[]},
+ {id:'x2',demo:1,name:'عمارة البيانات',title:'بيانات وويب وأتمتة',color:1,fields:[{n:'تحليل بيانات وBI',k:['Excel','Power BI','SQL','Python']},{n:'تطوير ويب',k:['HTML','CSS']},{n:'AI Automation',k:['n8n']}],bio:'مثال يوضح شكل العمارة لو عندك أكتر من مجال.',exp:'',mode:'both',open:1,links:[]}];
+let dirty=false,FL=[],all=[],area='',edit=null,photo='',store=null,ready=false;
+const mem={get(){try{return JSON.parse(localStorage.getItem('shops-mine')||'{}')}catch{return{}}},set(o){try{localStorage.setItem('shops-mine',JSON.stringify(o))}catch{}}};
+const mine=mem.get();
+const url=u=>{u=String(u||'').trim();if(!u)return'';if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x.href.replace(/^http:/,'https:'):''}catch{return''}};
+const tel=t=>{t=String(t||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^00/,'');return /^01\d{9}$/.test(t)?'2'+t:t};
+const img=p=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p||'')?p:'';
+const norm=s=>String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064b-\u0652]/g,'');
+const col=s=>COL[s.color|0]||COL[0],face=s=>img(s.photo)?`<img class="face" alt="" src="${img(s.photo)}">`:`<span class="face">${esc([...(s.name||'؟')][0])}</span>`;
+const fields=s=>(Array.isArray(s.fields)?s.fields:[]).filter(f=>f&&f.n).map(f=>({n:String(f.n),k:Array.isArray(f.k)?f.k:[]})),list=s=>fields(s).flatMap(f=>f.k),fc=i=>FC[i%FC.length];
+const board=s=>`<span class="board"><b>${esc(s.name||'اسمك هنا')}</b><span>${esc(s.title||'شغلتك هنا')}</span></span><span class="awn"></span>`;
+const goods=(a,n)=>`<span class="goods">${a.slice(0,n).map(k=>`<i>${esc(k)}</i>`).join('')}${a.length>n?`<i>و${a.length-n} كمان</i>`:''}</span>`;
+const state=s=>`<span class="state s${s.open|0}">${OPEN[s.open|0]||OPEN[0]}</span>`;
+const shop=(s,t='button')=>{const f=fields(s),up=f.slice(1).map((x,i)=>[x,i+1]).reverse();
+  return `<${t} class="shop${up.length?' tower':''}" data-id="${esc(s.id)}" style="--c:${col(s)}"><span class="board"><b>${esc(s.name||'اسمك هنا')}</b><span>${esc(s.title||'شغلتك هنا')}</span></span>${up.map(([x,i])=>`<span class="floor" style="--f:${fc(i)}"><em>${esc(x.n)}</em></span>`).join('')}<span class="awn"></span><span class="win"><span class="who">${face(s)}<span>${state(s)}<br>${MODE[s.mode]||MODE.both}</span></span>${f[0]?`<span class="main">${esc(f[0].n)}</span>${goods(f[0].k,6)}`:''}</span></${t}>`};
+const VAC=`<button class="shop vac add"><span class="board"><b>المحل ده مستنيك</b><span>المكان فاضي ومحتاج يافطة باسمك</span></span><span class="win"><span>افتح محلك</span></span></button>`;
+
+function draw(){
+  const src=all.length?all:DEMO,q=norm($('q').value).split(/\s+/).filter(Boolean),m=$('fm').value,o=$('fo').value;
+  const got=src.filter(s=>{const h=norm([s.name,s.title,s.bio,s.exp,...fields(s).map(f=>f.n),...list(s)].join(' '));
+    return q.every(w=>h.includes(w))&&(!area||fields(s).some(f=>f.n===area))&&(!m||s.mode===m||s.mode==='both')&&(!o||(s.open|0)===+o)});
+  $('street').innerHTML=got.map(s=>shop(s)).join('')+VAC;
+  $('count').textContent=all.length?`${all.length===1?'محل واحد':all.length===2?'محلين':all.length<11?all.length+' محلات':all.length+' محل'} في الشارع`:'المحلات';
+  const used=[...new Set(src.flatMap(s=>fields(s).map(f=>f.n)))];
+  $('areas').innerHTML=['',...used].map(i=>`<button aria-pressed="${i===area}" data-a="${esc(i)}">${esc(i||'كل المجالات')}</button>`).join('');
+  if(ready)$('note').textContent=!got.length?'مفيش محل بالمواصفات دي لسه. جرّب كلمة تانية أو شيل فلتر.':all.length?'دوس على أي محل تشوف خبراته وشغله.':'المحلات دي أمثلة، وهتختفي أول ما حد يفتح محله.';
+}
+const text=s=>[`*${s.name}* | ${s.title}`,s.bio,fields(s).map(f=>'• '+f.n+(f.k.length?': '+f.k.join('، '):'')).join('\n'),s.exp?'الخبرات:\n'+s.exp:'',(s.links||[]).map(l=>(l.t?l.t+': ':'')+l.u).join('\n'),s.wa?'واتساب: https://wa.me/'+tel(s.wa):'',s.mail?'إيميل: '+s.mail:'',s.li?'LinkedIn: '+s.li:''].filter(Boolean).join('\n');
+async function copy(t,b){const was=b.dataset.t||(b.dataset.t=b.textContent);let ok=true;
+  try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;(b.closest('dialog')||document.body).append(a);a.select();try{ok=document.execCommand('copy')}catch{ok=false}a.remove()}
+  b.textContent=ok?'اتنسخ':'النسخ مش متاح هنا';setTimeout(()=>b.textContent=was,1800)}
+
+function show(s){
+  const L=(s.links||[]).filter(l=>url(l.u)),w=tel(s.wa),li=url(s.li),m=/^[^\s@<>"]+@[^\s@<>"]+$/.test(s.mail||'')?s.mail:'';
+  const exp=String(s.exp||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  $('det').style.setProperty('--c',col(s));
+  $('det').innerHTML=`<div>${board(s)}</div><div class="who">${face(s)}<span>${state(s)}<br>${MODE[s.mode]||MODE.both}</span></div>
+  ${s.bio?`<p>${esc(s.bio)}</p>`:''}${fields(s).length?`<div class="dep"><h3 style="margin:0">المجالات والمهارات</h3>${fields(s).map((f,i)=>`<div style="--f:${fc(i)}"><b>${esc(f.n)}</b>${f.k.length?goods(f.k,99):''}</div>`).join('')}</div>`:''}
+  ${exp.length?`<div><h3>الخبرات</h3><ul>${exp.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`:''}
+  ${L.length?`<div><h3>البورتفوليو</h3><div class="work">${L.map(l=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url(l.u))}">${esc(l.t||'شوف الشغل')}<small>${esc(new URL(url(l.u)).hostname.replace(/^www\./,''))}</small></a>`).join('')}</div></div>`:''}
+  ${w||m||li?`<div><h3>التواصل</h3><div class="row">${w?`<a class="btn" style="background:#0b7a4b" target="_blank" rel="noopener noreferrer" href="https://wa.me/${w}">كلّمه على واتساب</a>`:''}${li?`<a class="btn quiet" target="_blank" rel="noopener noreferrer" href="${esc(li)}">LinkedIn</a>`:''}${m?`<a class="btn quiet" dir="ltr" href="mailto:${esc(m)}">${esc(m)}</a>`:''}</div></div>`:''}
+  ${s.demo?'<p>ده محل مثال.</p>':`<div class="row"><button id="rec">انسخ ترشيح</button><button class="quiet" id="ed">تعديل المحل</button></div><div id="ek" hidden class="row"><input id="kc" dir="ltr" placeholder="كود التعديل" aria-label="كود التعديل" autocomplete="off" style="flex:1 1 180px"><button id="kg">افتح التعديل</button></div>`}`;
+  if(!s.demo){
+    $('rec').onclick=e=>copy('أرشّح لكم:\n'+text(s),e.currentTarget);
+    $('ed').onclick=()=>{if(store?.free||mine[s.id]){$('dd').close();form(s)}else{$('ek').hidden=false;$('kc').focus()}};
+    $('kg').onclick=()=>{const k=$('kc').value.trim();if(k){mine[s.id]=k;$('dd').close();form(s)}};
+  }
+  $('dd').showModal();$('dd').scrollTop=0;
+}
+
+$('cols').innerHTML=COL.map((c,i)=>`<label style="--c:${c}"><input type="radio" name="col" value="${i}" aria-label="لون ${i+1}"><i></i></label>`).join('');
+const N=[0,1,2,3,4,5,6,7];$('links').innerHTML=N.map(i=>`<div class="two" id="lr${i}"><label>اسم العمل ${i+1}<input id="lt${i}" maxlength="50"></label><label>اللينك<input id="lu${i}" dir="ltr" inputmode="url" maxlength="300"></label></div>`).join('');
+const more=()=>{const last=N.filter(i=>$('lu'+i).value.trim()||$('lt'+i).value.trim()).pop()??-1;N.forEach(i=>$('lr'+i).hidden=i>Math.max(0,last+1))};
+const split=v=>[...new Set(v.split(/[,،\n]/).map(x=>x.trim().slice(0,40)).filter(Boolean))].slice(0,15);
+const floors=()=>{const on=FL.map(f=>f.n);$('pick').innerHTML=[...AREA,...on.filter(n=>!AREA.includes(n))].map(n=>`<button type="button" data-p="${esc(n)}" aria-pressed="${on.includes(n)}">${esc(n)}</button>`).join('');
+  $('floors').innerHTML=FL.map((f,i)=>`<div class="fl"><div class="row"><b>${esc(f.n)}${!i&&FL.length>1?' (الرئيسي)':''}</b>${i?`<button type="button" class="quiet" data-up="${i}">خليه الرئيسي</button>`:''}</div><label>مهاراتك فيه <small>افصل بينهم بفاصلة، لحد 15</small><input id="fk${i}" data-k="${i}" maxlength="500" value="${esc(f.k)}"></label>${SUG[f.n]?`<div class="chips sug">${SUG[f.n].map(x=>`<button type="button" data-s="${i}">${esc(x)}</button>`).join('')}</div>`:''}</div>`).join('')};
+const toggle=n=>{const i=FL.findIndex(f=>f.n===n);if(i>=0)FL.splice(i,1);else if(FL.length<10)FL.push({n,k:''});else{$('err').textContent='أقصى عدد 10 مجالات.';return}dirty=true;floors();pv()};
+const F=['name','title','bio','exp','mode','open','wa','mail','li'];
+const read=()=>{const s={};F.forEach(k=>s[k]=$('f-'+k).value.trim());s.open=+s.open;s.color=+(document.querySelector('[name=col]:checked')?.value||0);
+  s.fields=FL.map(f=>({n:f.n,k:split(f.k)}));
+  s.links=N.map(i=>({t:$('lt'+i).value.trim(),u:$('lu'+i).value.trim()})).filter(l=>l.u);s.photo=photo;return s};
+const pv=()=>{$('pv').innerHTML=shop(read(),'div')};
+function fill(s){F.forEach(k=>$('f-'+k).value=s[k]??({mode:'both',open:0}[k]??''));FL=fields(s).map(f=>({n:f.n,k:f.k.join('، ')}));floors();$('f-new').value='';
+  N.forEach(i=>{$('lt'+i).value=s.links?.[i]?.t||'';$('lu'+i).value=s.links?.[i]?.u||''});more();
+  document.querySelectorAll('[name=col]')[s.color|0].checked=true;photo=img(s.photo);$('f-photo').value='';$('err').textContent='';$('cpf').hidden=true;pv()}
+function form(s){
+  if(s||edit||!dirty){edit=s?.id||null;fill(s||{color:Math.floor(Math.random()*COL.length)});dirty=false}
+  $('dmt').textContent=edit?'تعديل المحل':'افتح محلك';$('save').textContent=edit?'احفظ التعديل':'علّق اليافطة';
+  if(!$('dm').open)$('dm').showModal();
+}
+$('f').addEventListener('input',e=>{const k=e.target.dataset.k;if(k)FL[k].k=e.target.value;dirty=true;more();pv()});
+const addNew=()=>{const v=$('f-new').value.trim();if(!v)return;$('f-new').value='';if(!FL.some(f=>f.n===v))toggle(v)};
+$('addf').onclick=addNew;$('f-new').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addNew()}};
+$('pick').onclick=e=>{const b=e.target.closest('[data-p]');if(b){const n=b.dataset.p;toggle(n);[...$('pick').children].find(x=>x.dataset.p===n)?.focus()}};
+$('floors').onclick=e=>{const u=e.target.closest('[data-up]'),b=e.target.closest('[data-s]');
+  if(u){FL.unshift(...FL.splice(+u.dataset.up,1));floors();dirty=true;pv()}
+  if(b){const f=FL[b.dataset.s],a=split(f.k);if(!a.includes(b.textContent))a.push(b.textContent);f.k=a.join('، ');$('fk'+b.dataset.s).value=f.k;dirty=true;pv()}};
+$('f-photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas'),n=Math.min(im.width,im.height);c.width=c.height=220;c.getContext('2d').drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,220,220);photo=c.toDataURL('image/jpeg',.75);URL.revokeObjectURL(u);dirty=true;pv()};
+  im.onerror=()=>{URL.revokeObjectURL(u);$('err').textContent='الصورة دي مش بتفتح. جرّب صورة JPG أو PNG.'};im.src=u};
+$('cpf').onclick=e=>copy(text(read()),e.currentTarget);
+$('f').onsubmit=async e=>{
+  e.preventDefault();const s=read(),bad=(m,i)=>{$('err').textContent=m;$(i)?.focus()};
+  if(!s.name)return bad('اكتب اسمك عشان يظهر على اليافطة.','f-name');
+  if(!s.title)return bad('اكتب بتشتغل إيه.','f-title');
+  if(!s.fields.length){bad('اختار مجال واحد على الأقل.');$('pick').firstElementChild.focus();return}
+  for(const i of N){const v=$('lu'+i).value.trim();if(v&&!url(v))return bad(`لينك العمل ${i+1} مش مظبوط. انسخه كامل من المتصفح.`,'lu'+i)}
+  if(s.li&&!url(s.li))return bad('لينك LinkedIn مش مظبوط. انسخه كامل من المتصفح.','f-li');
+  s.links=s.links.map(l=>({t:l.t,u:url(l.u)}));s.li=url(s.li);
+  const b=$('save'),t=b.textContent;b.disabled=true;b.textContent='بنعلّقها…';$('err').textContent='';
+  try{
+    if(!store)throw Error('off');
+    const isNew=!edit,r=await store.save(s,edit,mine[edit]);
+    mine[r.id]=r.key||1;mem.set(mine);const n={...s,id:r.id,at:r.at||Date.now()};
+    all=[n,...all.filter(x=>x.id!==r.id)];dirty=false;edit=null;$('dm').close();area='';$('q').value=$('fm').value=$('fo').value='';draw();
+    if(isNew&&r.key){$('key').textContent=r.key;$('dk').showModal()}
+    else document.querySelector(`[data-id="${CSS.escape(r.id)}"]`)?.scrollIntoView({block:'center'});
+  }catch(x){
+    if(/KEY/.test(x?.message)){delete mine[edit];mem.set(mine);$('err').textContent='كود التعديل مش صح. اقفل وادخل على المحل تاني واكتب الكود من جديد.'}
+    else{$('err').textContent='المحل ماتحفظش. جرّب تاني، أو انسخ بياناتك وابعتها لمسؤول الجروب يضيفها.';$('cpf').hidden=false}
+  }
+  b.disabled=false;b.textContent=t;
+};
+$('cpk').onclick=e=>copy($('key').textContent,e.currentTarget);
+document.addEventListener('click',e=>{
+  if(e.target.closest('.add'))return form();
+  if(e.target.closest('.job'))return openJob();
+  if(e.target.closest('[data-x]'))return e.target.closest('dialog').close();
+  const a=e.target.closest('[data-a]');if(a){area=a.dataset.a;return draw()}
+  const b=e.target.closest('#street [data-id]');if(b){const s=[...all,...DEMO].find(x=>x.id===b.dataset.id);if(s)show(s)}
+});
+for(const i of['q','fm','fo'])$(i).addEventListener('input',draw);
+
+// ترشيح الأنسب لشغلانة: كل مجال وكلماته، وكل مهارة وكلماتها ومجالها
+const A_KW={'تحليل بيانات وBI':'تحليل بيانات|تحليل البيانات|محلل بيانات|داشبورد|داش بورد|لوحه متابعه|لوحات متابعه|لوحه بيانات|data analy|dashboard|business intelligence|bi|kpi|data visuali|reporting','هندسة بيانات':'هندسه بيانات|هندسه البيانات|مهندس بيانات|data engineer|data warehouse|data pipeline|pipelines|etl|elt|مستودع بيانات','Python وMachine Learning':'machine learning|تعلم اله|تعلم الاله|deep learning|data scien|علم البيانات|predictive|نموذج تنبؤ|تنبؤ','تطوير ويب':'موقع|مواقع|ويب|متجر الكتروني|web|website|web app|landing page|صفحه هبوط|frontend|front end|front-end|backend|back end|back-end|full stack|fullstack|full-stack|e-commerce store|online store','تطوير موبايل':'تطبيق موبايل|تطبيق|ابلكيشن|ابليكيشن|موبايل اب|mobile|android|ios|اندرويد|ايفون','هندسة شبكات':'شبكات|شبكه|network|networking|راوتر|سويتش','AI Automation':'اتمته|اوتوميشن|automation|automate|workflow|شات بوت|شاتبوت|chatbot|ai agent|agents|وكيل ذكي|بوت','Video Generation':'video generation|ai video|فيديو بالذكاء|فيديوهات بالذكاء|فيديو ai|فيديوهات ai|توليد فيديو|text to video|generative video','تصميم جرافيك':'جرافيك|مصمم|تصميم لوجو|تصميم شعار|تصميم بوست|تصاميم|لوجو|شعار|هويه بصريه|بوستر|بروشور|graphic|logo|branding|flyer|poster','مونتاج وصوت':'مونتاج|مونتير|video edit|تعليق صوتي|voice over|voiceover|هندسه صوت|ريلز|reels','تسويق':'تسويق|ماركتنج|marketing|اعلانات|حملات|حمله اعلانيه|سوشيال ميديا|social media|media buy','كتابة محتوى':'كتابه محتوي|محتوي|كاتب|مقال|سكريبت اعلان|سيناريو|content writ|copywrit|article|blog','ترجمة':'ترجمه|ترجم|مترجم|translat|locali[sz]ation','تدريب وتعليم':'تدريب|مدرس|مدرب|دروس|شرح كورس|منهج|training|tutor|teach|instructor|curriculum','صحة وطب':'طبي|صيدل|مستشفي|medical|pharma|clinical|healthcare','إدارة وأعمال':'اداره مشاريع|اداره مشروع|دراسه جدوي|خطه عمل|project manag|business plan|feasibility|virtual assistant|مساعد افتراضي|ادخال بيانات|data entry'};
+const D='تحليل بيانات وBI',E='هندسة بيانات',ML='Python وMachine Learning',W='تطوير ويب',M='تطوير موبايل',NW='هندسة شبكات',AU='AI Automation',V='Video Generation',G='تصميم جرافيك',MO='مونتاج وصوت',K='تسويق';
+const S_KW=[['Power BI','power ?bi|باور بي|dax|power query',D],['Tableau','tableau|تابلوه بيانات|تابلو',D],['Excel','excel|اكسل|اكسيل|spreadsheet|google sheets'],['SQL','sql|mysql|postgres(?:ql)?|sql server|قواعد بيانات|قاعده بيانات'],['Python','python|بايثون|بايثن'],['Pandas','pandas'],['Looker','looker',D],['Google Analytics','google analytics|ga4',D],['ETL','etl|elt',E],['Spark','spark|pyspark|databricks',E],['Kafka','kafka',E],['Airflow','airflow',E],['Hadoop','hadoop',E],['Azure','azure'],['AWS','aws'],['Docker','docker'],['Web scraping','scrap(?:e|er|ing)|selenium|beautiful ?soup|سحب بيانات|سحب البيانات|يسحب|تجميع بيانات من|crawl(?:er|ing)?'],['API Integration','apis?|ربط api'],['Scikit-learn','scikit|sklearn',ML],['TensorFlow','tensorflow|keras|pytorch',ML],['HTML','html5?',W],['CSS','css3?|tailwind|bootstrap',W],['JavaScript','javascript|js|typescript|جافا سكريبت|جافاسكريبت',W],['React','react(?:js|\\.js)?(?! native)|next\\.?js',W],['WordPress','wordpress|وورد ?بريس|elementor|woocommerce',W],['PHP','php|laravel|لارافيل',W],['Node.js','node(?:\\.?js)?|express\\.?js',W],['Shopify','shopify|شوبيفاي',W],['Flutter','flutter|فلاتر|dart',M],['React Native','react native',M],['Kotlin','kotlin',M],['CCNA','ccna|ccnp|cisco|سيسكو',NW],['Firewall','firewall|fortinet|fortigate|فايروول',NW],['MikroTik','mikrotik|ميكروتك',NW],['n8n','n8n',AU],['Make','make\\.com|integromat',AU],['Zapier','zapier|زابير',AU],['Chatbots','chatbots?|شات ?بوت',AU],['Runway','runway',V],['Veo','veo',V],['Kling','kling',V],['ElevenLabs','elevenlabs|eleven labs'],['Photoshop','photoshop|فوتوشوب',G],['Illustrator','illustrator|اليستريتور',G],['Canva','canva|كانفا',G],['Figma','figma|فيجما|ui ?/ ?ux|ux|ui'],['Premiere','premiere|بريمير',MO],['After Effects','after effects|افتر افكت|موشن جرافيك|motion graphics?',MO],['CapCut','capcut|كاب كات',MO],['SEO','seo|سيو',K],['إعلانات ممولة','اعلانات ممول|google ads|facebook ads|meta ads|ممول',K],['PowerPoint','powerpoint|بوربوينت|عرض تقديمي|presentation|pitch deck']];
+const VAGUE=new Set(['make','go','r','c','word','access','express','spring','swift','ai','it','pr']);
+const rxe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+// العربي: يسمح بحروف زي "وال" و"بال" قبل الكلمة ولاحقة قصيرة بعدها. الإنجليزي: كلمة كاملة، إلا الجذور
+const STEM=/^(data analy|data visuali|data engineer|data scien|video edit|media buy|content writ|copywrit|translat|pharma|project manag|locali)/;
+const mk=src=>new RegExp(src.split('|').map(x=>{x=/[\u0600-\u06ff]/.test(x)?norm(x):x.toLowerCase();return /[\u0600-\u06ff]/.test(x)?`(?<![\\u0621-\\u064a])[وف]?(?:لل|[بلك]?(?:ال)?)${x.replace(/ (?!\?)/g,'\\s+(?:ال)?')}[\\u0621-\\u064a]{0,3}(?![\\u0621-\\u064a])`:`(?<![a-z0-9])${x.replace(/ (?!\?)/g,'\\s+')}${STEM.test(x)?'':'(?:s)?(?![a-z0-9+#])'}`}).join('|'));
+const BASE=[...Object.entries(A_KW).map(([n,k])=>({t:'a',n,re:mk(k)})),...S_KW.map(([n,k,a])=>({t:'s',n,a,re:mk(k)}))];
+// أي مجال أو مهارة كتبها عضو ومش في القائمة بتدخل في البحث هي كمان
+function vocab(src){const v=[...BASE],seen=new Set(v.map(c=>norm(c.n)));
+  for(const s of src)for(const f of fields(s)){const add=(t,n,a)=>{n=String(n);const k=norm(n);if(seen.has(k)||k.length<2||VAGUE.has(k)||t==='s'&&v.some(c=>c.t==='s'&&c.re.test(k)))return;seen.add(k);try{v.push({t,n,a,re:mk(rxe(n.replace(/\|/g,' ')))})}catch{}};
+    add('a',f.n);f.k.forEach(k=>add('s',k,f.n))}
+  return v}
+let REQ=[];
+const src=()=>all.length?all:DEMO;
+function understand(t){const j=norm(t).replace(/من (ال)?(موقع|مواقع)/g,' '),v=vocab(src()),got=v.filter(c=>c.re.test(j)),on=new Set(got.filter(c=>c.t==='a').map(c=>c.n));
+  for(const c of got)if(c.t==='s'&&c.a&&!on.has(c.a)){const a=v.find(x=>x.t==='a'&&x.n===c.a);if(a){on.add(a.n);got.push(a)}}
+  return got.sort((x,y)=>x.t.localeCompare(y.t)).map(c=>({...c,on:true}))}
+function judge(s,reqs){const fs=fields(s),proof=[...String(s.exp||'').split('\n'),...(s.links||[]).map(l=>l.t||'')].map(x=>x.trim()).filter(Boolean),about=norm(s.title+' '+s.bio);
+  let sum=0,max=0;const yes=[],no=[],why=new Set();
+  for(const c of reqs){const w=c.t==='a'?2:3,p=proof.filter(x=>c.re.test(norm(x)));let v=0;
+    if(c.t==='a'){const i=fs.findIndex(f=>f.n===c.n);v=i<0?0:.7+(fs[i].k.length?.15:0)+(i?0:.15);if(i<0&&(p.length||c.re.test(about)))v=.6}
+    else{const has=fs.some(f=>f.k.some(k=>norm(k)===norm(c.n)||c.re.test(norm(k))));v=has?1:p.length||c.re.test(about)?.8:c.a&&fs.some(f=>f.n===c.a)?.3:0}
+    if(v>=.6)yes.push(c.n);else no.push(c.n);
+    if(p.length&&v){v+=.25;p.forEach(x=>why.add(x))}
+    sum+=w*v;max+=w}
+  return{s,yes,no,why:[...why].slice(0,3),score:max?sum/max+(yes.length?[.06,.03,0][s.open|0]||0:0):0}}
+function rank(){
+  const need=REQ.filter(c=>c.on),v=vocab(src());$('res').hidden=false;
+  $('nt').textContent=REQ.length?'ده اللي فهمته من الوصف. دوس على أي حاجة مش مطلوبة عشان تشيلها، والترتيب هيتغيّر.':'ماقدرتش أطلّع مهارات من الوصف. اختار المجال أو المهارات المطلوبة من القائمة.';
+  $('need').innerHTML=REQ.map((c,i)=>`<button type="button" data-n="${i}" aria-pressed="${c.on}">${esc(c.n)}</button>`).join('');
+  const opt=t=>v.filter(c=>c.t===t&&!REQ.some(q=>q.t===t&&q.n===c.n)).map(c=>`<option value="${t}${esc(c.n)}">${esc(c.n)}</option>`).join('');
+  $('plus').innerHTML=`<option value="">اختار…</option><optgroup label="مجالات">${opt('a')}</optgroup><optgroup label="مهارات">${opt('s')}</optgroup>`;
+  $('team').innerHTML=$('rank').innerHTML='';if(!need.length)return;
+  const got=src().map(s=>judge(s,need)).filter(x=>x.yes.length).sort((a,b)=>b.score-a.score);
+  if(!got.length){$('rank').innerHTML='<li style="border:0"><p>مفيش حد في الشارع بيغطي المطلوب ده لسه. ابعت اللينك لحد شاطر فيه يفتح محله.</p></li>';return}
+  const top=got.slice(0,10);
+  $('rank').innerHTML=top.map((x,i)=>`<li style="--c:${col(x.s)}"><div class="rh"><span class="n">${i+1}</span><span><b>${esc(x.s.name)}</b><span>${esc(x.s.title)}</span></span></div><div class="rb">
+    <div class="row">${state(x.s)}<strong>بيغطي ${x.yes.length} من ${need.length} مطلوبين</strong></div><div class="meter"><i style="width:${x.yes.length/need.length*100}%"></i></div>
+    <div class="goods">${x.yes.map(n=>`<i>${esc(n)}</i>`).join('')}</div>${x.no.length?`<p><strong>مش مكتوب في محله:</strong> ${x.no.map(esc).join('، ')}</p>`:''}
+    ${x.why.length?`<p><strong>من خبراته وشغله:</strong> ${x.why.map(esc).join('، ')}</p>`:''}
+    <div class="row"><button type="button" data-see="${i}">شوف محله</button>${x.s.demo?'':`<button type="button" class="quiet" data-rec="${i}">انسخ ترشيح</button>`}</div></div></li>`).join('');
+  $('rank')._t=top;
+  // لو محدش بيغطي كله لوحده: أصغر فريق يكمّل بعضه
+  const left=new Set(need.map(c=>c.n)),team=[];
+  while(left.size&&team.length<4){const b=got.filter(x=>!team.some(t=>t.x===x)&&(x.s.open|0)<2).map(x=>({x,c:x.yes.filter(n=>left.has(n))})).sort((a,b)=>b.c.length-a.c.length||b.x.score-a.x.score)[0];if(!b||!b.c.length)break;team.push(b);b.c.forEach(n=>left.delete(n))}
+  const best=Math.max(...got.filter(x=>(x.s.open|0)<2).map(x=>x.yes.length),0);
+  if(team.length>1&&need.length-left.size>best)$('team').innerHTML=`<div class="team"><h3>فريق يكمّل بعضه</h3><ul>${team.map(t=>`<li><strong>${esc(t.x.s.name)}</strong>: ${t.c.map(esc).join('، ')}</li>`).join('')}</ul>${left.size?`<p>لسه ناقص: ${[...left].map(esc).join('، ')}</p>`:''}</div>`;
+}
+const openJob=()=>{$('dj').showModal()};
+$('go').onclick=()=>{const t=$('job').value.trim();if(!t){$('job').focus();return}REQ=understand(t);rank();$('res').scrollIntoView({block:'start'})};
+$('need').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const i=b.dataset.n;REQ[i].on=!REQ[i].on;rank();$('need').children[i]?.focus()};
+$('plus').onchange=e=>{const v=e.target.value;if(!v)return;const c=vocab(src()).find(c=>c.t===v[0]&&c.n===v.slice(1));if(c)REQ.push({...c,on:true});rank()};
+$('rank').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('rank')._t[b.dataset.see??b.dataset.rec];if(!x)return;if(b.dataset.see)show(x.s);else copy('أرشّح للشغلانة دي:\n'+text(x.s),b)};
+
+// زينة الشارع
+{const c=['#cf1f2b','#fff','#0f5fa8','#0b7a4b','#c42a6e'];let h='';
+ for(const[x0,y0,x1,y1,d]of[[0,40,440,30,70],[440,30,900,50,80],[900,50,1200,20,50]]){h+=`<path d="M${x0} ${y0}Q${(x0+x1)/2} ${(y0+y1)/2+2*d} ${x1} ${y1}" fill="none" stroke="#10222b" stroke-width="2"/>`;
+  const n=Math.round((x1-x0)/36);for(let i=1;i<n;i++){const t=i/n,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t+4*d*t*(1-t);h+=`<path d="M${x-11} ${y}h22l-11 26z" fill="${c[i%5]}"/>`}}
+ $('flags').innerHTML=h}
+
+// الحفظ في Google Sheet عن طريق Google Apps Script، واللينك بتاعه في config.js
+const API=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(window.STREET_API||'')?window.STREET_API:'';
+// text/plain عشان المتصفح مايبعتش طلب preflight، وGoogle Apps Script مابيردش عليه
+async function api(body){const x=await fetch(API,body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}:{cache:'no-store'});const d=await x.json();if(d.error)throw Error(d.error);return d}
+async function connect(){
+  if(!API){ready=true;draw();$('note').textContent='الشارع لسه بيتجهّز والحفظ مش شغال. المحلات اللي ظاهرة أمثلة.';return}
+  store={save:(s,id,k)=>api({shop:s,id:id||'',key:String(k||'')})};
+  const fail=()=>{if(!ready)$('note').textContent='مقدرناش نجيب المحلات. اتأكد من النت وافتح الصفحة تاني.'},timer=setTimeout(fail,20000);
+  try{const d=await api();ready=true;all=d.shops.sort((x,y)=>(y.at||0)-(x.at||0));draw()}catch{fail()}
+  clearTimeout(timer);
+}
+const start=d=>{draw();if(d?.s){edit=d.edit;fill(d.s);dirty=true;if(d.open)form0()}if(d?.job){$('job').value=d.job;if(d.jopen)openJob()}connect()};
+const form0=()=>{$('dmt').textContent=edit?'تعديل المحل':'افتح محلك';$('dm').showModal()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({...(dirty?{s:read(),edit,open:$('dm').open}:{}),job:$('job').value,jopen:$('dj').open}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

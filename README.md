@@ -1,0 +1,14 @@
+# شارع المهارات
+
+دليل مهارات لجروب: كل عضو له محل فيه مهاراته وخبراته وشغله، ومعاه ترشيح الأنسب لأي وصف شغلانة.
+
+الصفحة: https://abdelrhmanashraf103.github.io/skills-street/
+
+## التشغيل
+
+1. اعمل Google Sheet جديد، وافتح Extensions ثم Apps Script.
+2. الصق محتوى `google-script/Code.gs` مكان الكود الموجود.
+3. Deploy ثم New deployment ثم Web app. Execute as: Me، وWho has access: Anyone.
+4. انسخ اللينك اللي بينتهي بـ `/exec` وحطه في `config.js`.
+
+بيانات الأعضاء بتتحفظ في الشيت، مش في الـ repo.
