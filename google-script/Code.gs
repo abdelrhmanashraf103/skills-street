@@ -106,6 +106,11 @@ function find_(sh, id, key) {
   return { line: i + 1, row: rows[i] };
 }
 
+// شغّلها مرة واحدة من المحرر عشان تدّي السكريبت إذن سؤال جوجل
+function allowLogin() {
+  UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=x', { muteHttpExceptions: true });
+}
+
 // بيتأكد من جوجل نفسها إن الدخول حقيقي ومعمول للموقع ده
 function google_(cred) {
   if (!GOOGLE_ID || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(String(cred || '')) || cred.length > 4000) throw new Error('GOOGLE');
