@@ -2,7 +2,9 @@
 // شارع المهارات: السكريبت ده بيحفظ المحلات في الشيت وبيبعتها للصفحة.
 // لإخفاء محل: احذف صفه من شيت "المحلات". لو حد نسي كود التعديل هتلاقيه في عمود "كود التعديل".
 const SHEET = 'المحلات';
-const HEAD = ['id', 'التاريخ', 'كود التعديل', 'الاسم', 'الشغلانة', 'المجالات والمهارات', 'البيانات'];
+const HEAD = ['id', 'التاريخ', 'كود التعديل', 'الاسم', 'الشغلانة', 'المجالات والمهارات', 'البيانات', 'رقم المحاولة'];
+// كود الجروب في شيت "الإعدادات" خانة B1. غيّره من هناك في أي وقت. لو الخانة فاضية، أي حد يقدر يضيف محل.
+const SETTINGS = 'الإعدادات';
 
 function doGet() {
   return reply_(function () { return { shops: JSON.parse(listShops()) }; });
@@ -11,8 +13,9 @@ function doGet() {
 function doPost(e) {
   return reply_(function () {
     const d = JSON.parse(e.postData.contents);
+    limit_('dev:' + String(d.dev || 'none').slice(0, 40), 15, 60); // لكل جهاز: 15 طلب في الدقيقة
     if (d.op) return own_(d.op, d.id, d.key);
-    return JSON.parse(saveShop(JSON.stringify(d.shop), d.id || '', d.key || ''));
+    return JSON.parse(saveShop(JSON.stringify(d.shop), d.id || '', d.key || '', String(d.req || ''), d.code));
   });
 }
 
@@ -30,9 +33,45 @@ function sheet_() {
     sh.setRightToLeft(true);
     sh.appendRow(HEAD);
     sh.setFrozenRows(1);
-    if (FIRST) add_(sh, clean_(FIRST)); // أول محل في الشارع
+    if (FIRST) add_(sh, clean_(FIRST), ''); // أول محل في الشارع
+  } else if (!sh.getRange(1, 8).getValue()) {
+    sh.getRange(1, 8).setValue(HEAD[7]);
   }
   return sh;
+}
+
+function group_() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = book.getSheetByName(SETTINGS);
+  if (!sh) {
+    sh = book.insertSheet(SETTINGS);
+    sh.setRightToLeft(true);
+    sh.getRange(1, 2).setNumberFormat('@');
+    sh.getRange(1, 1, 1, 3).setValues([['كود الجروب', 'street-' + Utilities.getUuid().replace(/-/g, '').slice(0, 6), 'غيّره من هنا. لو سبته فاضي، أي حد يقدر يضيف محل.']]);
+  }
+  return plain_(sh.getRange(1, 2).getValue());
+}
+
+function plain_(v) {
+  return String(v == null ? '' : v).replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/\s+/g, '').toLowerCase();
+}
+
+// Google مابيدّيش السكريبت عنوان IP، فالحد بالجهاز وبالعدد الكلي
+function limit_(name, max, seconds) {
+  const c = CacheService.getScriptCache(), k = name + ':' + Math.floor(Date.now() / 1000 / seconds);
+  const n = Number(c.get(k) || 0) + 1;
+  c.put(k, String(n), seconds + 5);
+  if (n > max) throw new Error('SLOW');
+}
+
+function checkGroup_(code) {
+  const want = group_();
+  if (!want) return;
+  const c = CacheService.getScriptCache();
+  if (Number(c.get('wrong') || 0) >= 100) throw new Error('SLOW'); // تخمين كتير: الإضافة بتقف 10 دقايق، والتعديل شغال
+  if (plain_(code) === want) return;
+  c.put('wrong', String(Number(c.get('wrong') || 0) + 1), 600);
+  throw new Error('CODE');
 }
 
 function listShops() {
@@ -60,7 +99,10 @@ function own_(op, id, key) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const sh = sheet_(), mine = find_(sh, id, key);
+    const sh = sheet_();
+    // المحل اتمسح قبل كده (الطلب اتكرر)
+    if (op === 'delete' && !sh.getDataRange().getValues().some(function (r, n) { return n > 0 && String(r[0]) === String(id); })) return { ok: true };
+    const mine = find_(sh, id, key);
     if (op === 'delete') sh.deleteRow(mine.line);
     return { ok: true };
   } finally {
@@ -68,7 +110,7 @@ function own_(op, id, key) {
   }
 }
 
-function saveShop(json, id, key) {
+function saveShop(json, id, key, req, code) {
   const s = clean_(JSON.parse(json));
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -80,19 +122,31 @@ function saveShop(json, id, key) {
       sh.getRange(mine.line, 4, 1, 4).setValues([cells_(s)]);
       return JSON.stringify({ id: String(id), key: String(mine.row[2]), at: s.at });
     }
-    if (sh.getLastRow() > 500) throw new Error('FULL');
-    return add_(sh, s);
+    // نفس رقم المحاولة = نفس المحل: بنحدّثه ونرجّع نفس الكود بدل ما نضيف محل تاني
+    if (!/^[\w-]{20,60}$/.test(req)) throw new Error('OLD');
+    const rows = sh.getDataRange().getValues();
+    const i = rows.findIndex(function (r, n) { return n > 0 && String(r[7] || '') === req; });
+    if (i > 0) {
+      s.at = JSON.parse(rows[i][6]).at;
+      sh.getRange(i + 1, 4, 1, 4).setValues([cells_(s)]);
+      return JSON.stringify({ id: String(rows[i][0]), key: String(rows[i][2]), at: s.at });
+    }
+    checkGroup_(code);
+    if (rows.length > 500) throw new Error('FULL');
+    limit_('new-minute', 20, 60);
+    limit_('new-hour', 120, 3600);
+    return add_(sh, s, req);
   } finally {
     lock.releaseLock();
   }
 }
 
-function add_(sh, s) {
+function add_(sh, s, req) {
   s.at = Date.now();
   const id = 's' + Utilities.getUuid().replace(/-/g, '').slice(0, 14);
   // الحرف K في الأول عشان الشيت مايحوّلش الكود لرقم
   const key = 'K' + Utilities.getUuid().replace(/-/g, '').slice(0, 7).toUpperCase();
-  sh.appendRow([id, new Date(), key].concat(cells_(s)));
+  sh.appendRow([id, new Date(), key].concat(cells_(s), [req]));
   return JSON.stringify({ id: id, key: key, at: s.at });
 }
 
@@ -102,6 +156,12 @@ function cells_(s) {
   const data = JSON.stringify(s);
   if (data.length > 49000) throw new Error('BIG');
   return [safe(s.name), safe(s.title), safe(s.fields.map(function (f) { return f.n + ': ' + f.k.join('، '); }).join('\n')), data];
+}
+
+// مصري: 01xxxxxxxxx أو 201xxxxxxxxx. أي دولة تانية: لازم يبدأ بـ + أو 00
+function phone_(v) {
+  const t = plain_(v).replace(/[()\-.]/g, '');
+  return /^(\+?20|0020|0)1[0125]\d{8}$/.test(t) || (/^(\+|00)[1-9]\d{7,14}$/.test(t) && !/^(\+|00)20/.test(t));
 }
 
 function clean_(d) {
@@ -124,6 +184,8 @@ function clean_(d) {
     Object.keys(e).forEach(function (k) { if (!e[k]) delete e[k]; });
     if (Object.keys(e).length) s.en = e;
   }
+  if (s.wa && !phone_(s.wa)) throw new Error('WA');
+  if (s.mail && !/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"'.]{2,}$/.test(s.mail)) throw new Error('MAIL');
   if (!s.name || !s.title || !s.fields.length) throw new Error('MISSING');
   return s;
 }
