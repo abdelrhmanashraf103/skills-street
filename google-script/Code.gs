@@ -6,8 +6,6 @@ const HEAD = ['id', 'التاريخ', 'كود التعديل', 'الاسم', 'ا
 // رقم تطبيق الدخول بجوجل. مش سر، وهو نفسه الموجود في config.js
 const GOOGLE_ID = '352174919714-tob467j9i73qavsrfu528l3eqv0pji0b.apps.googleusercontent.com';
 const SITE = 'https://skills-street-beta.vercel.app/';
-// كود الجروب في شيت "الإعدادات" خانة B1. غيّره من هناك في أي وقت. لو الخانة فاضية، أي حد يقدر يضيف محل.
-const SETTINGS = 'الإعدادات';
 
 function doGet() {
   return reply_(function () { return { shops: JSON.parse(listShops()) }; });
@@ -20,7 +18,7 @@ function doPost(e) {
     if (d.op === 'login') return login_(d.cred);
     if (d.op === 'link') return linkGoogle_(d.id, d.key, d.cred);
     if (d.op) return own_(d.op, d.id, d.key);
-    return JSON.parse(saveShop(JSON.stringify(d.shop), d.id || '', d.key || '', String(d.req || ''), d.code));
+    return JSON.parse(saveShop(JSON.stringify(d.shop), d.id || '', d.key || '', String(d.req || ''), d.cred));
   });
 }
 
@@ -51,38 +49,12 @@ function link_(id, key) {
   return SITE + '#me-' + id + '-' + key;
 }
 
-function group_() {
-  const book = SpreadsheetApp.getActiveSpreadsheet();
-  let sh = book.getSheetByName(SETTINGS);
-  if (!sh) {
-    sh = book.insertSheet(SETTINGS);
-    sh.setRightToLeft(true);
-    sh.getRange(1, 2).setNumberFormat('@');
-    sh.getRange(1, 1, 1, 3).setValues([['كود الجروب', 'street-' + Utilities.getUuid().replace(/-/g, '').slice(0, 6), 'غيّره من هنا. لو سبته فاضي، أي حد يقدر يضيف محل.']]);
-  }
-  return plain_(sh.getRange(1, 2).getValue());
-}
-
-function plain_(v) {
-  return String(v == null ? '' : v).replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/\s+/g, '').toLowerCase();
-}
-
 // Google مابيدّيش السكريبت عنوان IP، فالحد بالجهاز وبالعدد الكلي
 function limit_(name, max, seconds) {
   const c = CacheService.getScriptCache(), k = name + ':' + Math.floor(Date.now() / 1000 / seconds);
   const n = Number(c.get(k) || 0) + 1;
   c.put(k, String(n), seconds + 5);
   if (n > max) throw new Error('SLOW');
-}
-
-function checkGroup_(code) {
-  const want = group_();
-  if (!want) return;
-  const c = CacheService.getScriptCache();
-  if (Number(c.get('wrong') || 0) >= 100) throw new Error('SLOW'); // تخمين كتير: الإضافة بتقف 10 دقايق، والتعديل شغال
-  if (plain_(code) === want) return;
-  c.put('wrong', String(Number(c.get('wrong') || 0) + 1), 600);
-  throw new Error('CODE');
 }
 
 function listShops() {
@@ -92,6 +64,7 @@ function listShops() {
     try {
       const s = JSON.parse(r[6]);
       s.id = String(r[0]);
+      if (r[9]) s.g = 1; // مربوط بجوجل، من غير رقم الحساب
       out.push(s);
     } catch (e) {}
   });
@@ -171,8 +144,10 @@ function own_(op, id, key) {
   }
 }
 
-function saveShop(json, id, key, req, code) {
+// فتح محل جديد محتاج دخول بجوجل، وكل حساب له محل واحد. التعديل بالمفتاح بس.
+function saveShop(json, id, key, req, cred) {
   const s = clean_(JSON.parse(json));
+  const g = id ? null : google_(cred);
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -192,22 +167,26 @@ function saveShop(json, id, key, req, code) {
       sh.getRange(i + 1, 4, 1, 4).setValues([cells_(s)]);
       return JSON.stringify({ id: String(rows[i][0]), key: String(rows[i][2]), at: s.at });
     }
-    checkGroup_(code);
+    if (rows.some(function (r, n) {
+      if (!n || !r[0]) return false;
+      if (r[9]) return String(r[9]) === g.sub;
+      try { return !!g.email && String(JSON.parse(r[6]).mail || '').trim().toLowerCase() === g.email; } catch (e) { return false; }
+    })) throw new Error('HAVE');
     if (rows.length > 500) throw new Error('FULL');
     limit_('new-minute', 20, 60);
     limit_('new-hour', 120, 3600);
-    return add_(sh, s, req);
+    return add_(sh, s, req, g.sub);
   } finally {
     lock.releaseLock();
   }
 }
 
-function add_(sh, s, req) {
+function add_(sh, s, req, sub) {
   s.at = Date.now();
   const id = 's' + Utilities.getUuid().replace(/-/g, '').slice(0, 14);
   // الحرف K في الأول عشان الشيت مايحوّلش الكود لرقم
   const key = 'K' + Utilities.getUuid().replace(/-/g, '').slice(0, 7).toUpperCase();
-  sh.appendRow([id, new Date(), key].concat(cells_(s), [req, link_(id, key), '']));
+  sh.appendRow([id, new Date(), key].concat(cells_(s), [req, link_(id, key), sub || '']));
   return JSON.stringify({ id: id, key: key, at: s.at });
 }
 
@@ -221,7 +200,7 @@ function cells_(s) {
 
 // مصري: 01xxxxxxxxx أو 201xxxxxxxxx. أي دولة تانية: لازم يبدأ بـ + أو 00
 function phone_(v) {
-  const t = plain_(v).replace(/[()\-.]/g, '');
+  const t = String(v).replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/[\s()\-.]/g, '');
   return /^(\+?20|0020|0)1[0125]\d{8}$/.test(t) || (/^(\+|00)[1-9]\d{7,14}$/.test(t) && !/^(\+|00)20/.test(t));
 }
 
